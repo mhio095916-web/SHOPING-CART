@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth ">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPPING CART || Luxury Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ==================== الهيدر ==================== -->
+    <header class="hederbasic">
+        <ul class="listbasic">
+            <a class="title_shopping_cart" href="#home-page-container">SHOPPING CART</a>
+
+            <nav class="nav_links">
+                <a href="#home-page-container">Home</a>
+                <a href="#products">Products</a>
+                <a href="#cart-section">My Cart</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact Us</a>
+            </nav>
+
+            <div class="auth_area">
+                <ul id="links" class="links flex">
+                    <li class="child text-2xl"><a href="signup.html">Log In</a></li>
+                </ul>
+                <ul id="user_info" class="user_info">
+                    <div class="linkicone">
+                        <li id="user"></li>
+                        <div class="divicon" id="div_shopping">
+                            <div class="cart_trigger" onclick="toggleMiniCart()">
+                                <span id="badge" class="count"></span>
+                                <svg class="iconshoping" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 12.8 50.6 32h411c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3H170.7l5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H199.7c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5H24C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z" />
+                                </svg>
+                            </div>
+
+                            <div class="carts_products" id="miniCartDropdown">
+                                <div id="view_product"></div>
+                                <div class="mini_cart_subtotal">
+                                    <span>Subtotal:</span>
+                                    <span id="miniCartTotal">0$</span>
+                                </div>
+                                <div class="cart_actions_bar">
+                                    <button type="button" onclick="scrollToCart()">Open Cart</button>
+                                    <button type="button" onclick="clearAllCart()">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="logout" onclick="Logout()">Log Out</button>
+                    </div>
+                </ul>
+            </div>
+        </ul>
+    </header>
+
+    <!-- ==================== الصفحة الترحيبية ==================== -->
+    <section class="homepage" id="home-page-container">
+        <div class="hero_box">
+            <h1 class="hero_title">Performance Meets Elegance in Design</h1>
+            <p class="hero_subtitle">
+                Explore our exclusive collection, designed with the highest quality standards to match your unique
+                lifestyle.
+            </p>
+            <a href="#products" class="shop_now">Shop the Collection Now</a>
+        </div>
+    </section>
+
+    <!-- ==================== قسم المنتجات ==================== -->
+    <h2 id="products" class="section_heading">Our Exclusive Collection</h2>
+    <div class="gold_divider"></div>
+    <div class="search_contaner">
+        <div class="search_box">
+            <!-- أيقونة البحث -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon_search" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+
+            <!-- حقل البحث بالاسم -->
+            <input type="text" class="input_search" oninput="searchproduct()"
+                placeholder="Search Products by Name..." />
+
+            <!-- زر الفلتر مع الأيقونة وقائمة الاختيار -->
+            <div class="filter_button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon_filter"
+                    aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="8" y1="12" x2="20" y2="12"></line>
+                    <line x1="12" y1="18" x2="20" y2="18"></line>
+                    <circle cx="6" cy="6" r="2"></circle>
+                    <circle cx="10" cy="12" r="2"></circle>
+                    <circle cx="14" cy="18" r="2"></circle>
+                </svg>
+
+
+                <select id="filterSelect" class="filter_select" onchange="filterproduct()">
+                    <option value="all" selected>Filter: Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name">Name (A - Z)</option>
+                </select>
+            </div>
+            <button type="button" class="button_search" onclick="searchproduct()">Search</button>
+        </div>
+    </div>
+
+    <div class="grid-container"></div>
+
+    <!-- ==================== قسم سلة المشتريات الكاملة ==================== -->
+    <section id="cart-section" class="cart_drawer_section">
+        <div class="cart_header_bar">
+            <h3>Shopping Cart Summary</h3>
+            <div class="cart_controls_group">
+                <div class="total_badge_box" id="cartTotalDisplay">Total Price: 0$</div>
+                <button type="button" class="action_pill_btn" onclick="clearAllCart()">Clear All</button>
+            </div>
+        </div>
+        <div class="cart_items_list" id="fullCartList"></div>
+    </section>
+
+    <!-- ==================== 1. CLIENT REVIEWS ==================== -->
+    <section id="reviews" class="info_section">
+        <div class="section_inner">
+            <h2 class="section_heading">What Our Clients Say</h2>
+            <p class="section_sub">Trusted by thousands of satisfied customers who experienced true luxury and
+                performance</p>
+
+            <div class="reviews_grid">
+                <div class="review_card float-card">
+                    <div>
+                        <div class="stars_row">★★★★★</div>
+                        <p class="review_text">
+                            "The build quality and metallic finish exceeded all my expectations. Fast shipping and
+                            premium packaging made the unboxing feel truly special."
+                        </p>
+                    </div>
+                    <div class="reviewer_box ">
+                        <div class="avatar_circle">AK</div>
+                        <div>
+                            <h4 style="color:#F3E5AB;font-size:18px;">Ahmad Al-Khatib</h4>
+                            <span style="color:#D48355;font-size:14px;">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review_card float-card">
+                    <div>
+                        <div class="stars_row">★★★★★</div>
+                        <p class="review_text">
+                            "Customer support answered my questions within minutes and helped me pick the exact
+                            accessory I needed. Easily my favorite online store now."
+                        </p>
+                    </div>
+                    <div class="reviewer_box">
+                        <div class="avatar_circle">SM</div>
+                        <div>
+                            <h4 style="color:#F3E5AB;font-size:18px;">Sara Mansour</h4>
+                            <span style="color:#D48355;font-size:14px;">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review_card float-card">
+                    <div>
+                        <div class="stars_row">★★★★★</div>
+                        <p class="review_text">
+                            "100% authentic gear with sleek design and flawless performance. Worth every single penny,
+                            and I will definitely order again."
+                        </p>
+                    </div>
+                    <div class="reviewer_box">
+                        <div class="avatar_circle">OH</div>
+                        <div>
+                            <h4 style="color:#F3E5AB;font-size:18px;">Omar Haddad</h4>
+                            <span style="color:#D48355;font-size:14px;">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT US ==================== -->
+    <section id="about" class="info_section">
+        <div class="section_inner">
+            <div class="about_grid">
+                <div>
+                    <h2 class="section_heading" style="text-align:left;">About Us</h2>
+                    <h3 style="color:#D48355;font-size:22px;margin:12px 0;">Merging Cutting-Edge Technology with Pure
+                        Luxury</h3>
+                    <p style="color:#E6B89C;font-size:18px;">
+                        We are your premier destination for carefully curated electronics and smart accessories. We are
+                        committed to delivering products that combine exceptional performance with refined aesthetics,
+                        backed by 100% authenticity and customer service worthy of your trust.
+                    </p>
+
+                    <div class="stats_row">
+                        <div>
+                            <span class="stat_num">+5000</span>
+                            <span style="color:#E6B89C;font-size:15px;">Happy Clients</span>
+                        </div>
+                        <div>
+                            <span class="stat_num">100%</span>
+                            <span style="color:#E6B89C;font-size:15px;">Authentic Gear</span>
+                        </div>
+                        <div>
+                            <span class="stat_num">24/7</span>
+                            <span style="color:#E6B89C;font-size:15px;">VIP Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="value_cards">
+                    <div class="value_card">
+                        <h4>Golden Warranty</h4>
+                        <p style="color:#E6B89C;font-size:16px;">Comprehensive coverage with instant replacement for any
+                            manufacturing defect.</p>
+                    </div>
+                    <div class="value_card">
+                        <h4>Express Delivery</h4>
+                        <p style="color:#E6B89C;font-size:16px;">Securely packaged and shipped rapidly right to your
+                            doorstep.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CONTACT US ==================== -->
+    <section id="contact" class="info_section">
+        <div class="section_inner">
+            <h2 class="section_heading">Contact Us</h2>
+            <p class="section_sub">Our team is ready to answer your inquiries and help you find the perfect fit</p>
+
+            <div class="contact_layout">
+                <div class="contact_cards">
+                    <div class="contact_info_card">
+                        <h4>Phone / WhatsApp</h4>
+                        <p>+963 959 165 829</p>
+                    </div>
+                    <div class="contact_info_card">
+                        <h4>Email Address</h4>
+                        <p>mhio095916@gmail.com</p>
+                    </div>
+                    <div class="contact_info_card">
+                        <h4>Location</h4>
+                        <p>Damascus, Syria</p>
+                    </div>
+                    <div class="contact_info_card">
+                        <h4>Business Hours</h4>
+                        <p>Mon - Sat: 9:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
+
+                <form class="contact_form" onsubmit="handleContactSubmit(event)">
+                    <div class="form_two_cols">
+                        <div>
+                            <label for="contactName">Full Name</label>
+                            <input id="contactName" type="text" required placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label for="contactEmail">Email Address</label>
+                            <input id="contactEmail" type="email" required placeholder="example@mail.com">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contactMsg">Your Message</label>
+                        <textarea id="contactMsg" rows="4" required placeholder="Write your inquiry here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit_btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== نافذة تسجيل الدخول السريع ==================== -->
+    <div class="modal_backdrop" id="loginModal">
+        <div class="modal_box">
+            <h3>Customer Sign In</h3>
+            <input type="text" id="loginUsernameInput" placeholder="Enter your name (e.g. Mohamad)">
+            <div class="modal_actions">
+                <button type="button" class="action_pill_btn" style="flex:1;"
+                    onclick="saveQuickLogin()">Continue</button>
+                <button type="button" class="remove_item_btn" onclick="closeLoginModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast_msg" id="toastBox"></div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
